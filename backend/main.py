@@ -38,6 +38,12 @@ async def landing():
         "message": "Welcome to Somleng-Aksor API"
     }
 
+@app.get("/health")
+async def health():
+    return {
+        "status": "online",
+        "message": "Somleng-Aksor API is running"
+    }
 
 @app.post("/transcribe")
 async def transcribe(audio: UploadFile = File(...), language: str = Form("en")):

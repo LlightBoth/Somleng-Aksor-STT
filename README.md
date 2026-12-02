@@ -111,7 +111,7 @@ Create a `.env` file in backend folder:
 PORT=3005
 FRONTEND_URL=127.0.0.1
 ```
-Change port and FRONTEND_URL to your desire
+Change PORT and FRONTEND_URL to your desire
 
 ### 4. Run the server
 
@@ -125,6 +125,10 @@ The API will be available at:
 ```text
 http://localhost:3005
 ```
+
+### (Optional)
+
+you can change model in main.py to (base, small, medium, large) depend on what you prefer for accuracy
 
 ## Environment & Configuration
 

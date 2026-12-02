@@ -39,7 +39,7 @@ export default function App() {
   const recordingTimerRef = useRef(null);
 
   // Language settings
-  const [language, setLanguage] = useState("km");
+  const [language, setLanguage] = useState("en");
   const [langDropdownOpen, setLangDropdownOpen] = useState(false);
 
   // Processing & result
@@ -68,29 +68,33 @@ export default function App() {
 
   // Ping backend to check health
   const checkServer = async () => {
-    setServerStatus("checking");
+  setServerStatus("checking");
 
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 10000);
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 10000);
 
-    try {
-      const res = await fetch(`${API_URL}/health`, {
-        signal: controller.signal,
-      });
+  try {
+    const res = await fetch(`${API_URL}/health`, {
+      method: "GET",
+      signal: controller.signal,
+    });
 
-      if (!res.ok) {
-        throw new Error("Server unavailable");
-      }
-
-      const data = await res.json();
-
-      setServerStatus(data.status === "online" ? "online" : "offline");
-    } catch {
-      setServerStatus("offline");
-    } finally {
-      clearTimeout(timeoutId);
+    if (!res.ok) {
+      throw new Error(`HTTP error: ${res.status}`);
     }
-  };
+
+    const data = await res.json();
+
+    setServerStatus(data.status === "online" ? "online" : "offline");
+
+  } catch (error) {
+    console.error("Health check failed:", error);
+    setServerStatus("offline");
+
+  } finally {
+    clearTimeout(timeoutId);
+  }
+};
 
   useEffect(() => {
     checkServer();
